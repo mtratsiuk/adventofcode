@@ -173,6 +173,35 @@ func combineInner[T any](left, right []T) [][]T {
 	return res
 }
 
+func CombinationIndexes(n, k int) iter.Seq[[]int] {
+	return func(yield func([]int) bool) {
+		for ki := range k + 1 {
+			val := make([]int, ki)
+
+			if !fillCombinations(val, n, 0, yield) {
+				return
+			}
+		}
+	}
+}
+
+func fillCombinations(indexes []int, n, i int, yield func([]int) bool) bool {
+	if i == len(indexes) {
+		return yield(indexes)
+	}
+
+	for ni := range n {
+		indexes[i] = ni
+		proceed := fillCombinations(indexes, n, i+1, yield)
+
+		if !proceed {
+			return false
+		}
+	}
+
+	return true
+}
+
 func Pairs[T any](values []T) [][]T {
 	pairs := make([][]T, 0)
 
