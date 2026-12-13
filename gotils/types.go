@@ -104,8 +104,20 @@ func (p Pos2d) Move(d Pos2d) Pos2d {
 	return Pos2d{p.X + d.X, p.Y + d.Y}
 }
 
+func (p Pos2d) Add(d Pos2d) Pos2d {
+	return Pos2d{p.X + d.X, p.Y + d.Y}
+}
+
+func (p Pos2d) Sub(d Pos2d) Pos2d {
+	return Pos2d{p.X - d.X, p.Y - d.Y}
+}
+
 func (p Pos2d) Scale(val int) Pos2d {
 	return Pos2d{p.X * val, p.Y * val}
+}
+
+func (p Pos2d) Div(val int) Pos2d {
+	return Pos2d{p.X / val, p.Y / val}
 }
 
 func (p Pos2d) NextDirection90Clockwise() Pos2d {
