@@ -39,11 +39,13 @@ export function solve2(input: string): Answer {
 if (import.meta.main) {
   const dataPath = Deno.env.get("AOC_DATA_PATH");
   if (!dataPath) {
-    throw new Error("AOC_DATA_PATH must be set to the directory containing puzzle inputs.");
+    throw new Error(
+      "AOC_DATA_PATH must be set to the directory containing puzzle inputs."
+    );
   }
 
   const inputPath = join(dataPath, "${FILE_NAME}.txt");
-  const input = await Deno.readTextFile(inputPath).trim();
+  const input = (await Deno.readTextFile(inputPath)).trim();
 
   console.log(solve1(input));
   console.log(solve2(input));
