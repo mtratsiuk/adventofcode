@@ -13,6 +13,10 @@ for project in $(ls | grep '^aoc-'); do
   fi
 
   go test ./...
+  if [ -d ./ts ]; then
+    deno test ./ts
+  fi
+
   not_formatted=$(gofmt -l .)
 
   if [ ! -z "$not_formatted" ]; then
